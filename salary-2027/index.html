@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="월 급여와 근무시간으로 2027년 최저임금 충족 여부, 주휴수당, 보험료와 사업주 인건비 변화를 확인하세요.">
+<meta property="og:title" content="2027 최저임금 10,700원 · 4대보험 바뀐 금액 점검기">
+<meta property="og:description" content="근로자와 사장님을 위한 2026년·2027년 월 급여와 보험료 비교 계산기">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>2027 최저임금 10,700원 · 4대보험 바뀐 금액 점검기</title>
+<style>
+:root{color-scheme:light;--bg:#f6f8fc;--paper:#fff;--ink:#152340;--sub:#52617a;--line:#dce3ee;--blue:#1d4ed8;--tint:#eaf1ff;--ok:#056448;--mint:#dcf8ec;--amber:#884807;--cream:#fff4db;--rose:#a12346;--pink:#ffe7ef}
+@media(prefers-color-scheme:dark){
+:root{color-scheme:dark;--bg:#101625;--paper:#192234;--ink:#f1f5ff;--sub:#bcc9df;--line:#374660;--blue:#9bbcff;--tint:#20365c;--ok:#8ef2c9;--mint:#133f38;--amber:#ffd48a;--cream:#453319;--rose:#ffb2ca;--pink:#51233b}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.wrap{width:min(1080px,92%);margin:auto}
+.top{background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap,.brand,.actions,.chips,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.top .wrap,.row{justify-content:space-between}
+.top .wrap{padding:16px 0}
+.brand{font-weight:800;font-size:17px}
+.brand svg{width:32px}
+#asof,small,.help,footer,caption,.note{font-size:13px;color:var(--sub)}
+#asof b,a,h1 span,.accent{color:var(--blue)}
+h1,h2,p{margin:0}
+.intro{margin:clamp(25px,4vw,48px) 0 24px}
+h1{font-size:clamp(26px,3vw,38px);line-height:1.32;letter-spacing:-.055em;text-wrap:balance}
+.intro p{margin-top:12px;color:var(--sub);max-width:780px}
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);background:var(--paper);border-radius:10px;max-width:100%}
+button,summary{cursor:pointer;font-weight:700}
+button{padding:8px 13px;font-size:14px}
+button:hover{border-color:var(--blue);color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;padding:5px;background:var(--line);border-radius:15px;margin-bottom:16px}
+.tabs button{background:transparent;border:none;color:var(--sub);font-size:16px;padding:10px 4px}
+.tabs span{display:block;font-size:12px;font-weight:500}
+.tabs [aria-selected=true]{background:var(--paper);color:var(--blue);box-shadow:0 2px 5px #12295618}
+.card,#hero{border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:clamp(16px,2.2vw,26px);min-width:0}
+#hero{background:var(--tint);position:relative;isolation:isolate;overflow:hidden;border-color:color-mix(in srgb,var(--blue) 19%,transparent);padding:clamp(20px,3vw,36px)}
+#hero h2{font-size:clamp(20px,2.2vw,27px);letter-spacing:-.045em;line-height:1.45}
+#hero strong{font-size:clamp(32px,4vw,48px);color:var(--blue);letter-spacing:-.05em;display:block}
+#hero p{margin:9px 0;font-weight:600}
+.art{display:none;position:absolute;right:3%;top:50%;transform:translateY(-50%);width:23%;max-height:90%;z-index:-1}
+.chips{margin-top:17px}
+.badge{display:inline-flex;gap:5px;align-items:center;border-radius:7px;padding:4px 8px;background:var(--bg);color:var(--sub);font-size:12px;font-weight:700;letter-spacing:0}
+.confirmed{background:var(--mint);color:var(--ok)}
+.pending,.warn{background:var(--cream);color:var(--amber)}
+.rose{color:var(--rose);background:var(--pink)}
+#alerts{display:grid;gap:5px;margin:14px 0 22px;font-size:13px}
+#alerts p{display:flex;gap:10px;padding:7px 12px;border-radius:8px}
+.info{color:var(--sub);background:var(--paper)}
+#alerts b{flex:none}
+.workspace,#results,#offers{display:grid;gap:18px;min-width:0;align-items:start}
+h2{font-size:20px;line-height:1.45;letter-spacing:-.04em}
+label{display:block;font-weight:700;margin:19px 0 6px}
+input,select,textarea{width:100%;padding:10px;font-size:16px;min-width:0}
+input{text-align:right;font-weight:700;padding-right:48px}
+.unit{position:relative}
+.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--sub);pointer-events:none}
+.help,.note{margin-top:7px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.presets button{background:var(--tint);color:var(--blue);font-size:13px;flex:auto;padding:7px}
+.presets button:first-child{width:100%}
+#reset{color:var(--sub)}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}
+caption{text-align:left;padding:12px 0}
+td,th{padding:12px 7px;border-bottom:1px solid var(--line)}
+thead,.total{background:var(--bg)}
+th:first-child{text-align:left}
+th small{display:block;font-weight:500}
+.total{font-weight:750}
+.metric{font-size:24px;letter-spacing:-.04em}
+.line{border-bottom:1px solid var(--line);padding:12px 0}
+.line b{margin-left:auto;text-align:right}
+.line:last-child{border:none}
+#card-rates,#faq,#offers,#sources{margin-top:20px}
+#card-rates td:last-child{text-align:left;width:41%}
+#card-rates small{display:block;margin-top:4px}
+.actions{justify-content:flex-end;margin:16px 0}
+#copy{background:#1d4ed8;color:white;border-color:#1d4ed8}
+#manualBox{min-height:170px}
+summary{min-height:48px;padding:13px 0}
+details+details{border-top:1px solid var(--line)}
+details p{color:var(--sub);padding:0 0 16px}
+#faq h2{margin-bottom:10px}
+#sources a{display:inline-block;padding:10px 0;min-height:44px}
+ul{padding-left:20px}
+footer{text-align:center;padding:30px 0}
+@media(min-width:680px){
+.tabs span{display:inline;font-size:15px}
+#hero strong{display:inline}
+}
+@media(min-width:930px){
+.workspace{grid-template-columns:minmax(0,36fr) minmax(0,64fr)}
+.art{display:block}
+#hero{padding-right:26%}
+}
+@media screen and (max-width:679px){
+table,tbody,tr,td,th{display:block}
+thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+caption{display:block}
+tr{padding:10px 0;border-bottom:1px solid var(--line)}
+td,th{border:none;padding:3px 5px}
+td{display:flex;justify-content:space-between;gap:8px}
+td:before{content:attr(data-label);color:var(--sub);font-size:13px;flex:none}
+#card-rates td:last-child{display:block;width:auto}
+#card-rates td:last-child:before{display:none}
+tr.total{padding:10px 8px}
+select{padding:9px 3px}
+}
+@page{size:A4 portrait;margin:12mm}
+.printOnly{display:none}
+@media print{
+:root{color-scheme:light;--paper:white;--line:#bbb;--bg:white}
+.printOnly{display:block!important;font-size:9pt;margin:0 0 6px}
+*{background:white!important;color:black!important;box-shadow:none!important}
+body,table,#alerts,.note,small,caption,.badge{font-size:9pt}
+.wrap{width:100%}
+.tabs,#inputs,.actions,button,#faq,#sources,#offers,#manualBox,.intro,.art{display:none!important}
+.workspace,#results,#alerts{display:block}
+.card,#hero{break-inside:avoid;padding:10px;margin:8px 0}
+#hero h2,#hero strong,h2,.metric{font-size:14pt}
+th,td,.line,#alerts p{padding:4px}
+.badge,#alerts p{border:1px solid #888}
+#alerts p+p{margin-top:4px}
+#card-rates{break-inside:auto}
+}
+</style>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"2027 최저임금 10,700원 · 4대보험 바뀐 금액 점검기","applicationCategory":"FinanceApplication","inLanguage":"ko","offers":{"@type":"Offer","price":0,"priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"월 급여에는 어떤 돈을 넣나요?","acceptedAnswer":{"@type":"Answer","text":"매월 정기적으로 받는 기본급, 현금 식대와 매월 지급하는 정기 상여금을 더하세요. 연장·야간·휴일수당, 연차 미사용수당, 분기·명절 상여와 현물 복리후생은 제외하세요."}},{"@type":"Question","name":"식대를 따로 입력하면 급여에 더해지나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 월 급여에 이미 포함된 식대를 적습니다. 2024년부터 매월 정기 지급하는 현금 식대는 최저임금 비교에 전액 포함하고, 보험료 계산에서는 비과세 요건을 충족한 월 20만원까지만 뺍니다."}},{"@type":"Question","name":"주 40시간인데 월 209시간인 이유는 뭔가요?","acceptedAnswer":{"@type":"Answer","text":"소정근로일을 모두 일했다고 보고 주휴 8시간을 더합니다. 주 48시간을 한 달 평균으로 환산한 뒤 시간 단위로 올리면 209시간입니다."}},{"@type":"Question","name":"주 15시간 미만도 보험료가 나오나요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기는 직장가입을 가정합니다. 4주 평균 주 15시간 미만이면 주휴수당과 퇴직금 적립은 0원으로 계산합니다. 실제 보험별 가입 대상 여부는 해당 공단에 확인하세요."}},{"@type":"Question","name":"고용보험료가 2.0%로 확정됐나요?","acceptedAnswer":{"@type":"Answer","text":"아직 공포 전입니다. 기본값은 현행 1.8%입니다. 개정안을 선택하면 2027년만 각 1.0%로 계산합니다. 사업주는 고용안정·직업능력개발사업 보험료도 부담합니다."}},{"@type":"Question","name":"급여명세서와 금액이 왜 다른가요?","acceptedAnswer":{"@type":"Answer","text":"소득세와 지방소득세를 계산하지 않습니다. 신고한 소득, 보험료 상·하한, 정산액에 따라 실제 공제액도 달라집니다."}},{"@type":"Question","name":"여러 직원의 인건비는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"모두 급여와 근무시간이 같다고 보고 한 명의 월 인건비에 직원 수를 곱합니다. 퇴직금은 추정액이며 산재보험료는 제외합니다."}},{"@type":"Question","name":"입력한 급여는 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"현재 브라우저에만 저장합니다. 공용 기기라면 사용 후 초기화를 눌러 입력값을 기본값으로 바꾸세요."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#1d4ed8"/><path d="M8 11l5 15 5-15 5 15 5-15M6 17h24" fill="none" stroke="white" stroke-width="2.3" stroke-linejoin="round"/></svg>2027 최저임금·4대보험 점검기</div>
+<div id="asof"></div></div></header>
+<main class="wrap">
+<div class="intro"><h1>2027 최저임금 <span>10,700원</span> · 4대보험, 내 급여는 얼마나 바뀔까?</h1>
+<p>2027년 1월 1일부터 최저임금은 시간급 10,700원, 국민연금은 10%로 오릅니다. 2026년과 2027년 금액을 나란히 계산해 보세요. 모든 계산은 이 브라우저 안에서만 돌고, 아무것도 전송하지 않습니다.</p></div>
+<noscript>계산하려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+<div role="tablist" aria-label="계산 대상" class="tabs">
+<button type="button" id="tab-worker" role="tab" aria-selected="true" aria-controls="panel">근로자 <span>· 내 급여에서 빠지는 돈</span></button>
+<button type="button" id="tab-owner" role="tab" aria-selected="false" aria-controls="panel" tabindex="-1">사장님 <span>· 직원 1명 인건비</span></button>
+</div>
+<div id="panel" role="tabpanel" aria-labelledby="tab-worker">
+<p id="printMeta" class="printOnly"></p>
+<section id="hero" aria-live="polite" aria-atomic="true"></section>
+<div id="alerts"></div>
+<div class="workspace">
+<form id="inputs" class="card" novalidate>
+<div class="row"><h2>급여 조건</h2><button type="button" id="reset">초기화</button></div>
+<label for="monthlyWage">월 급여 (세전, 식대 포함)</label>
+<div class="unit"><input id="monthlyWage" type="text" inputmode="numeric" aria-describedby="wHelp" value="3,000,000"><span>원</span></div>
+<p class="help" id="wHelp">최저임금 비교에 쓰는 '매월 정기 지급 임금' 합계입니다. 연장·야간·휴일수당, 연차수당, 분기·명절 상여, 현물 복리후생은 빼고 입력하세요.</p>
+<div class="presets"><button type="button" id="preset-min">2027 최저임금 월급 2,236,300원</button><button type="button" id="preset-3m">월 300만원</button><button type="button" id="preset-4m">월 400만원</button></div>
+<label for="mealAllowance">비과세 식대 (월)</label>
+<div class="unit"><input id="mealAllowance" inputmode="numeric" value="200,000" aria-describedby="mHelp"><span>원</span></div>
+<p class="help" id="mHelp">월 20만원까지 비과세. 4대보험 보수월액에서는 빠지지만 최저임금 비교에는 포함됩니다.</p>
+<label for="weeklyHours">주당 근무시간</label>
+<div class="unit"><input id="weeklyHours" type="text" inputmode="decimal" value="40" aria-describedby="hHelp"><span>시간</span></div>
+<p class="help" id="hHelp">주 15시간 이상이면 주휴수당이 생깁니다. 주 40시간 초과분은 주휴 8시간 상한. 4주 평균 소정근로시간을 입력하세요.</p>
+<label for="employmentOption">고용보험 요율</label>
+<select id="employmentOption" aria-describedby="eHelp"><option value="current">현행 1.8% — 시행 중</option><option value="reform">개정안 2.0% — 공포 전·미확정</option></select>
+<p class="help" id="eHelp">실업급여 보험료율(근로자·사업주 합계)입니다. 각각 절반(0.9% → 개정안 1.0%)을 냅니다. 2.0% 개정안은 시행령 공포 전입니다.</p>
+<div id="bizSizeField" hidden><label for="bizSize">사업장 규모</label><select id="bizSize">
+<option value="under150">150인 미만 · 0.25%</option><option value="priority150">150인↑ 우선지원 · 0.45%</option><option value="mid150to1000">150~1천인 미만 · 0.65%</option><option value="over1000">1천인↑·국가·지자체 · 0.85%</option></select><p class="help">사업주만 부담하는 고용안정·직업능력개발사업 보험료입니다(150인 미만이 기본).</p></div>
+<div id="employeesField" hidden><label for="employees">직원 수</label><div class="unit"><input id="employees" type="text" inputmode="numeric" value="1"><span>명</span></div></div>
+<p class="help">입력값은 이 브라우저에만 저장됩니다.</p>
+</form>
+<div id="results">
+<section id="card-minwage" class="card"></section>
+<section id="card-main" class="card"></section>
+<section id="card-extra" class="card"></section>
+</div></div>
+<div class="actions"><span id="copyStatus" role="status"></span><button type="button" id="print">인쇄/PDF</button><button type="button" id="copy">결과 복사</button></div>
+<textarea id="manualBox" aria-label="직접 복사할 결과" readonly hidden></textarea>
+<section id="card-rates" class="card"></section>
+</div>
+<aside id="offers" aria-label="함께 보면 좋은 도구" hidden>
+<div class="card" id="partners" hidden>
+<a target="_blank" rel="sponsored noopener noreferrer">급여명세서·4대보험 확인에 필요한 자료 (쿠팡 파트너스)</a>
+<p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+</div>
+<div class="card" id="kmong" hidden>
+<a target="_blank" rel="noopener noreferrer">급여명세서 정리·엑셀 양식 제작을 크몽에서 의뢰하기</a>
+</div></aside>
+<section id="faq" class="card"><h2>자주 묻는 질문</h2>
+<details><summary>월 급여에는 어떤 돈을 넣나요?</summary><p>매월 정기적으로 받는 기본급, 현금 식대와 매월 지급하는 정기 상여금을 더하세요. 연장·야간·휴일수당, 연차 미사용수당, 분기·명절 상여와 현물 복리후생은 제외하세요.</p></details>
+<details><summary>식대를 따로 입력하면 급여에 더해지나요?</summary><p>아니요. 월 급여에 이미 포함된 식대를 적습니다. 2024년부터 매월 정기 지급하는 현금 식대는 최저임금 비교에 전액 포함하고, 보험료 계산에서는 비과세 요건을 충족한 월 20만원까지만 뺍니다.</p></details>
+<details><summary>주 40시간인데 월 209시간인 이유는 뭔가요?</summary><p>소정근로일을 모두 일했다고 보고 주휴 8시간을 더합니다. 주 48시간을 한 달 평균으로 환산한 뒤 시간 단위로 올리면 209시간입니다.</p></details>
+<details><summary>주 15시간 미만도 보험료가 나오나요?</summary><p>이 계산기는 직장가입을 가정합니다. 4주 평균 주 15시간 미만이면 주휴수당과 퇴직금 적립은 0원으로 계산합니다. 실제 보험별 가입 대상 여부는 해당 공단에 확인하세요.</p></details>
+<details><summary>고용보험료가 2.0%로 확정됐나요?</summary><p>아직 공포 전입니다. 기본값은 현행 1.8%입니다. 개정안을 선택하면 2027년만 각 1.0%로 계산합니다. 사업주는 고용안정·직업능력개발사업 보험료도 부담합니다.</p></details>
+<details><summary>급여명세서와 금액이 왜 다른가요?</summary><p>소득세와 지방소득세를 계산하지 않습니다. 신고한 소득, 보험료 상·하한, 정산액에 따라 실제 공제액도 달라집니다.</p></details>
+<details><summary>여러 직원의 인건비는 어떻게 계산하나요?</summary><p>모두 급여와 근무시간이 같다고 보고 한 명의 월 인건비에 직원 수를 곱합니다. 퇴직금은 추정액이며 산재보험료는 제외합니다.</p></details>
+<details><summary>입력한 급여는 어디에 저장되나요?</summary><p>현재 브라우저에만 저장합니다. 공용 기기라면 사용 후 초기화를 눌러 입력값을 기본값으로 바꾸세요.</p></details>
+</section>
+<details id="sources" class="card"><summary>출처와 기준일</summary><ul>
+<li><a href="https://www.minimumwage.go.kr/minWage/policy/decisionMain.do" target="_blank" rel="noopener noreferrer">최저임금위원회 2027 결정현황</a></li>
+<li><a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148969553" target="_blank" rel="noopener noreferrer">정책브리핑 2027년 최저임금</a></li>
+<li><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000274228" target="_blank" rel="noopener noreferrer">국가법령정보센터 국민연금 기준소득월액 하한액·상한액 고시</a></li>
+<li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148971474" target="_blank" rel="noopener noreferrer">정책브리핑 2027년 건강보험료율 7.19% 동결</a></li>
+<li><a href="https://www.yna.co.kr/view/AKR20261221138500530" target="_blank" rel="noopener noreferrer">연합뉴스 2027년 장기요양보험료율 0.9994%</a></li>
+<li><a href="https://nps.or.kr/pnsinfo/ntpsklg/getOHAF0104M0.do" target="_blank" rel="noopener noreferrer">국민연금공단 보험료율 안내</a></li>
+<li><a href="https://www.moleg.go.kr/lawinfo/makingInfo.mo?lawCd=2000000331294&amp;lawSeq=88792&amp;lawType=TYPE5&amp;mid=a10104010000" target="_blank" rel="noopener noreferrer">법제처 고용산재보험료징수법 시행령 입법예고 제2026-450호</a></li>
+</ul><p>기준일 2026-12-27 · 법령·고시·보도자료를 직접 대조했습니다. 이 도구는 참고용이며 법적 효력이 없습니다. 실제 부과액은 국민연금공단·국민건강보험공단·근로복지공단 고지와 급여명세서를 확인하세요.</p></details>
+</main>
+<footer class="wrap">참고용 계산기 · 실제 고지서와 다를 수 있음 · 어디에도 데이터를 전송하지 않습니다<br>마지막 업데이트 2026-12-27</footer>
+
+<script id="sal-core">
+'use strict';
+const DATA_ASOF='2026-12-27', EFFECTIVE='2027-01-01';
+const CONST={
+  DATA_ASOF,EFFECTIVE,
+  defaults:{monthlyWage:3000000,mealAllowance:200000,weeklyHours:40,employmentOption:'current',bizSize:'under150',employees:1},
+  y2026:{hourly:10320,daily:82560,monthly:2156880,pension:.095,health:.0719,ltc:.1314,ltcIncome:.009448},
+  y2027:{hourly:10700,daily:85600,monthly:2236300,pension:.10,health:.0719,ltc:.139,ltcIncome:.009994},
+  wageIncrease:380,wagePercent:3.7,monthlyIncrease:79420,ltcIncreasePercent:5.78,
+  pensionBounds:[410000,6590000],pensionPeriod:['2026-07','2027-06'],
+  healthBounds:[20160,9183480],regionalPoint:211.5,
+  employment:{current:.018,reform:.02},
+  stabilization:{under150:.0025,priority150:.0045,mid150to1000:.0065,over1000:.0085},
+  mealLimit:200000
+};
+const STATUS={
+  minWage:{kind:'confirmed',label:'확정',detail:'고용노동부고시 제2026-60호 (2026-08-05)'},
+  pension:{kind:'confirmed',label:'확정',detail:'국민연금법 부칙 (법률 제20903호)'},
+  health:{kind:'confirmed',label:'확정',detail:'건강보험정책심의위원회 의결 (2026-09-08)'},
+  ltc:{kind:'pending',label:'의결·공포 전',detail:'국무회의 의결 2026-12-22 · 관보 공포 전(2026-12-27 확인) · 2027년 1월분부터 적용 예정'},
+  employment:{kind:'pending',label:'개정안 공포 전',detail:'현행 1.8%(각 0.9%) · 개정안 2.0%(각 1.0%)는 시행령 입법예고 완료(2026-09-22~11-02), 공포 전(2026-12-27 확인)'},
+  healthBounds:{kind:'pending',label:'2027 고시 전',detail:'2026년 고시(제2025-222호) 상·하한을 그대로 적용'},
+  pensionBounds:{kind:'confirmed',label:'확정',detail:'기준소득월액 하한 41만·상한 659만 (보건복지부고시 제2026-31호, 2026.7~2027.6)'}
+};
+function dday(todayIso){
+  const m=typeof todayIso==='string'?/^(\d{4})-(\d{2})-(\d{2})$/.exec(todayIso):null;
+  if(!m) return {state:'invalid',days:null,label:''};
+  const y=+m[1],mo=+m[2],d=+m[3],t=Date.UTC(y,mo-1,d),dt=new Date(t);
+  if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d) return {state:'invalid',days:null,label:''};
+  const days=Math.max(0,Math.round((Date.parse(EFFECTIVE+'T00:00:00Z')-t)/86400000));
+  return days ? {state:'before',days,label:'D-'+days} : {state:'active',days:0,label:'2027년 요율 적용 중'};
+}
+function compute(input){
+  const c=CONST,a=c.y2026,b=c.y2027;
+  if(!input||typeof input!=='object') return {valid:false,error:'입력값을 확인하세요.'};
+  // 문자열은 일반 숫자 표기만 받는다(지수·16진수 거부).
+  const number=v=>{
+    if(typeof v==='number') return Number.isFinite(v)?v:NaN;
+    if(typeof v!=='string') return NaN;
+    const s=v.trim().replace(/,/g,'');
+    if(!/^[+-]?\d+(\.\d+)?$/.test(s)) return NaN;
+    const n=Number(s);
+    return Number.isFinite(n)?n:NaN;
+  };
+  const clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
+  const bound=(x,l,h)=>x<l?'floor':x>h?'cap':null;
+  const wage=number(input.monthlyWage),hours=number(input.weeklyHours),meal=number(input.mealAllowance);
+  if(!Number.isFinite(wage)||wage<1) return {valid:false,error:'월 급여를 1원 이상 입력하세요.'};
+  if(!Number.isFinite(hours)||hours<1) return {valid:false,error:'주당 근무시간을 1시간 이상 입력하세요.'};
+  if(!Number.isFinite(meal)||meal<0) return {valid:false,error:'비과세 식대는 0원 이상 숫자로 입력하세요.'};
+  const monthlyWage=clamp(Math.floor(wage),1,200000000), weeklyHours=clamp(hours,1,80);
+  const mealAllowance=clamp(Math.floor(meal),0,1000000);
+  const rawEmployees=number(input.employees);
+  const employees=clamp(Number.isFinite(rawEmployees)?Math.floor(rawEmployees):1,1,10000);
+  const employmentOption=input.employmentOption==='reform'?'reform':'current';
+  const bizSize=Object.keys(c.stabilization).includes(input.bizSize)?input.bizSize:'under150';
+  const inputs={monthlyWage,mealAllowance,weeklyHours,employmentOption,bizSize,employees};
+  const effectiveMeal=Math.min(mealAllowance,monthlyWage);
+  const mealTaxFree=Math.min(effectiveMeal,c.mealLimit),mealTaxableExcess=effectiveMeal-mealTaxFree;
+  const insuranceBase=Math.max(0,monthlyWage-mealTaxFree);
+  const holidayEligible=weeklyHours>=15;
+  const holidayRaw=holidayEligible?Math.min(weeklyHours,40)/5:0;
+  const holidayHours=Math.round(holidayRaw*100)/100;
+  const weeklyHolidayPay2026=Math.round(holidayRaw*a.hourly),weeklyHolidayPay2027=Math.round(holidayRaw*b.hourly);
+  const monthlyHours=Math.ceil((weeklyHours+holidayRaw)*365/7/12-1e-9);
+  const hourlyRounded=Math.round(monthlyWage/monthlyHours);
+  const minMonthly2026=a.hourly*monthlyHours,minMonthly2027=b.hourly*monthlyHours;
+  const rawPension=Math.floor(insuranceBase/1000)*1000;
+  const pensionBase=clamp(rawPension,...c.pensionBounds),pensionBound=bound(rawPension,...c.pensionBounds);
+  // 요율을 정수로 바꿔 10원 경계의 부동소수점 오차를 피한다.
+  const floor10=x=>Math.floor(x/10)*10;
+  const premium=(base,rate)=>floor10(base*Math.round(rate*100000)/100000);
+  const healthLimits=c.healthBounds.map(x=>x/2);
+  const healthBound=bound(premium(insuranceBase,b.health/2),...healthLimits);
+  const derived={mealTaxFree,mealTaxableExcess,insuranceBase,holidayEligible,holidayHours,
+    weeklyHolidayPay2026,weeklyHolidayPay2027,weeklyHolidayPayDelta:weeklyHolidayPay2027-weeklyHolidayPay2026,
+    monthlyHours,hourlyRounded,minMonthly2026,minMonthly2027,pensionBase,pensionBound,healthBound};
+  const pass2026=monthlyWage>=minMonthly2026,pass2027=monthlyWage>=minMonthly2027;
+  const shortfall2027Monthly=Math.max(0,minMonthly2027-monthlyWage);
+  const minWage={pass2026,pass2027,status:pass2027?'pass':pass2026?'newFail':'fail',
+    shortfall2026Monthly:Math.max(0,minMonthly2026-monthlyWage),shortfall2027Monthly,
+    shortfall2027Annual:shortfall2027Monthly*12,hourlyRounded,hourlyGap2027:pass2027?0:Math.max(0,b.hourly-hourlyRounded)};
+  const severanceMonthly=holidayEligible?Math.floor(monthlyWage*30/365):0;
+  function compare(owner){
+    function year(rates,option){
+      const pension=premium(pensionBase,rates.pension/2);
+      const health=clamp(premium(insuranceBase,rates.health/2),...healthLimits);
+      const ltc=premium(health,rates.ltc);
+      const employment=premium(insuranceBase,c.employment[option]/2+(owner?c.stabilization[bizSize]:0));
+      const total=pension+health+ltc+employment;
+      const items={pension,health,ltc,employment,total};
+      return owner?{...items,severanceMonthly,totalCost:monthlyWage+total+severanceMonthly}:{...items,netPay:monthlyWage-total};
+    }
+    const y2026=year(a,'current'),y2027=year(b,employmentOption),alt=year(b,'reform');
+    const delta={};
+    for(const key of ['pension','health','ltc','employment','total']) delta[key]=y2027[key]-y2026[key];
+    if(owner) delta.totalCost=y2027.totalCost-y2026.totalCost;
+    delta.annual=delta.total*12;
+    const key=owner?'totalCost':'total';
+    const reformDeltaMonthly=alt[key]-y2026[key],reformDeltaAnnual=reformDeltaMonthly*12;
+    const reform={employment:alt.employment,total:alt.total,...(owner?
+      {severanceMonthly,totalCost:alt.totalCost,deltaCostMonthly:reformDeltaMonthly,deltaCostAnnual:reformDeltaAnnual}:
+      {netPay:alt.netPay,deltaTotal:reformDeltaMonthly,deltaAnnual:reformDeltaAnnual})};
+    const result={y2026,y2027,delta,reform,reformExtraMonthly:alt[key]-y2027[key],reformDeltaMonthly,reformDeltaAnnual};
+    if(owner) result.workforce={employees,totalCost2026:y2026.totalCost*employees,totalCost2027:y2027.totalCost*employees,
+      increaseMonthly:delta.totalCost*employees,increaseAnnual:delta.annual*employees};
+    return result;
+  }
+  const warnings=[];
+  const note=(code,text,level='info')=>warnings.push({code,level,text});
+  const fmt=n=>{const v=Math.round(n),s=String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g,',');return (v<0?'-':'')+s;};
+  if(!pass2027) note('minWageFail',(pass2026?'2026년엔 통과하지만 ':'')+'2027년 최저임금에 월 '+fmt(shortfall2027Monthly)+'원 부족합니다(연 '+fmt(minWage.shortfall2027Annual)+'원).','warn');
+  if(mealAllowance>monthlyWage) note('mealOverWage','식대가 월 급여보다 커서 월 급여까지만 식대로 보고 계산했습니다. 급여 구성을 확인하세요.','warn');
+  if(mealTaxableExcess) note('mealExcess','비과세 식대 한도(월 200,000원)를 넘는 '+fmt(mealTaxableExcess)+'원은 과세 보수에 포함되어 4대보험료가 늘어납니다.','warn');
+  if(!holidayEligible) note('under15','주 15시간 미만은 주휴수당·퇴직금이 발생하지 않습니다.');
+  if(weeklyHours>40) note('over40','주 40시간 초과분은 주휴수당 산정에서 제외되어 주휴 8시간 상한으로 계산했습니다.');
+  if(pensionBound==='cap') note('pensionCap','국민연금 기준소득월액 상한 6,590,000원이 적용되었습니다.');
+  if(pensionBound==='floor') note('pensionFloor','국민연금 기준소득월액 하한 410,000원이 적용되었습니다.');
+  if(healthBound==='floor') note('healthFloor','건강보험료 하한(근로자 10,080원)이 적용되었습니다.');
+  if(healthBound==='cap') note('healthCap','건강보험료 상한(근로자 4,591,740원, 2026년 고시 기준)이 적용되었습니다.');
+  note('ltcPending','장기요양보험료율 13.90%는 국무회의 의결(2026-12-22) 후 관보 공포 전입니다.','warn');
+  if(employmentOption==='reform') note('employmentReform','고용보험 2.0% 개정안은 시행령 공포 전입니다(2026-12-27 확인). 1월 급여명세서 공제가 0.9%면 아직 현행 1.8%입니다.','warn');
+  note('healthBoundsPending','2027년 건강보험료 상·하한 고시는 발표 전이라 2026년 고시값을 적용했습니다.');
+  note('severanceEstimate','퇴직금 월 적립은 1년 이상 근속 가정의 추정치입니다(실제는 최근 3개월 평균임금·재직일수 기준).');
+  return {valid:true,asOf:DATA_ASOF,inputs,derived,minWage,employee:compare(false),employer:compare(true),warnings,status:STATUS};
+}
+globalThis.SalaryCalc={VERSION:'1.0.0',DATA_ASOF,EFFECTIVE,CONST,STATUS,dday,compute};
+</script>
+<script id="sal-ui">
+(()=>{
+'use strict';
+// 각 제휴 주소를 채우면 해당 카드가 표시됩니다. 빈 문자열이면 숨깁니다.
+const MONETIZATION = { coupangPartnersUrl: '', kmongUrl: 'https://kmong.com/@%EA%BB%8C%ED%82%A4' };
+const $=id=>document.getElementById(id);
+const calc=globalThis.SalaryCalc,c=calc.CONST,key='salary2027:v1';
+const num=x=>(x||0).toLocaleString('ko-KR');
+const won=x=>num(x)+'원';
+const sign=x=>(x>0?'+':x<0?'−':'')+won(Math.abs(x));
+const change=x=>x?`<span aria-hidden="true">${x>0?'▲':'▼'}</span> `+sign(x):sign(0);
+const badge=k=>{
+  const s=calc.STATUS[k];
+  return `<span class="badge ${s.kind}" title="${s.detail}"><span aria-hidden="true">${s.kind==='confirmed'?'✓':'△'}</span> ${s.label}</span>`;
+};
+const line=(name,value)=>`<div class="row line"><span>${name}</span><b>${value}</b></div>`;
+const pair=(x,y)=>won(x)+' → '+won(y);
+function table(caption,labels,rows){
+  return '<table><caption>'+caption+'</caption><thead><tr>'+labels.map(x=>'<th scope="col">'+x+'</th>').join('')+
+    '</tr></thead><tbody>'+rows.map(([title,x,y,z,total])=>
+    `<tr class="${total?'total':''}"><th scope="row">${title}</th>`+
+    [x,y,z].map((v,i)=>`<td data-label="${labels[i+1]}">${v}</td>`).join('')+'</tr>').join('')+'</tbody></table>';
+}
+const rateRows=[
+ ['최저시급','10,320원','10,700원 (+3.7%)','minWage'],
+ ['일급 · 8시간','82,560원','85,600원','minWage'],
+ ['월 환산 · 209시간','2,156,880원','2,236,300원','minWage'],
+ ['국민연금','9.5%','10.0%','pension'],
+ ['건강보험','7.19%','7.19%','health'],
+ ['장기요양 · 건보료 대비','13.14%','13.90%','ltc'],
+ ['고용보험 · 실업급여','1.8%','현행 1.8% / 개정안 2.0%','employment'],
+ ['기준소득월액 하한·상한','하반기 41만~659만원','6월까지 41만~659만원','pensionBounds'],
+ ['건보료 하한·상한 합계','20,160~9,183,480원','2026년 기준 적용','healthBounds']
+];
+$('card-rates').innerHTML='<h2>2027년 바뀌는 숫자 한눈에</h2>'+
+ table('국민연금·건강보험·실업급여는 양쪽 부담을 합한 요율입니다.',['항목','2026년','2027년','상태와 근거'],
+ rateRows.map(([label,x,y,k])=>[label,x,y,badge(k)+'<small>'+calc.STATUS[k].detail+'</small>']))+
+ '<p class="note">주 40시간 기준 시급은 380원, 월급은 79,420원 오릅니다. 장기요양보험료율은 소득 대비 0.9448%에서 0.9994%로 오를 예정입니다. 국민연금 상·하한은 2026년 7월~2027년 6월 적용값을 두 해 비교에 함께 사용했고, 2027년 7월 이후 상·하한은 아직 고시 전입니다.</p>';
+const art=`<svg class="art" aria-hidden="true" viewBox="0 0 240 168" fill="none">
+<path d="M16 145H224" stroke="#92b4f6" stroke-width="2"/>
+<rect x="31" y="107" width="40" height="38" rx="6" fill="#aac9ff"/>
+<rect x="86" y="79" width="40" height="66" rx="6" fill="#689af6"/>
+<rect x="141" y="46" width="40" height="99" rx="6" fill="#285be0"/>
+<path d="M26 87L91 47l19 6 56-37m-26 1 26-1-9 24" stroke="#487dea" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="185" cy="112" r="40" fill="#1646b9"/>
+<circle cx="181" cy="108" r="39" fill="#fff" stroke="#81adff" stroke-width="4"/>
+<path d="M159 93l11 33 11-33 11 33 11-33m-48 13h52" stroke="#285be0" stroke-width="5" stroke-linejoin="round"/>
+</svg>`;
+let owner=false,timer,summary='';
+const fields=Object.keys(c.defaults);
+function fill(inputs){
+  for(const id of fields) $(id).value=['monthlyWage','mealAllowance'].includes(id)?num(inputs[id]):inputs[id];
+}
+function read(){
+  const data={};
+  for(const id of fields) data[id]=$(id).value.replace(/,/g,'').trim();
+  return calc.compute(data);
+}
+function render(){
+  clearTimeout(timer);
+  const r=read();
+  $('manualBox').hidden=true;
+  $('manualBox').value='';
+  $('copyStatus').textContent='';
+  $('copy').disabled=$('print').disabled=$('results').hidden=!r.valid;
+  for(const id of ['monthlyWage','weeklyHours','mealAllowance']){
+    const bad=!r.valid&&((id==='monthlyWage'&&/급여/.test(r.error))||(id==='weeklyHours'&&/근무시간/.test(r.error))||(id==='mealAllowance'&&/식대/.test(r.error)));
+    $(id).setAttribute('aria-invalid',bad?'true':'false');
+  }
+  if(!r.valid){
+    $('hero').innerHTML='<h2 role="alert">'+r.error+'</h2>';
+    $('alerts').textContent='';
+    $('printMeta').textContent='';
+    summary='';
+    return;
+  }
+  const {inputs:i,derived:d,minWage:m}=r;
+  try{localStorage.setItem(key,JSON.stringify({inputs:i,owner}));}catch{}
+  const data=owner?r.employer:r.employee;
+  const {y2026:x,y2027:y,delta:g,workforce:w}=data;
+  const reform=i.employmentOption==='reform';
+  const verdict={pass:'통과',newFail:'2027년 미달',fail:'2026년에도 미달'}[m.status];
+  const amount=owner?'totalCost':'total';
+  const headline=(owner?'직원 1명 인건비가':'4대보험 본인 부담이')+' 월 <strong>'+sign(g[amount])+'</strong> 늘어납니다';
+  const group=owner&&i.employees>1?'직원 '+num(i.employees)+'명이면 월 '+sign(w.increaseMonthly)+' · 연 '+sign(w.increaseAnnual):'';
+  const scenario=reform?'고용보험 개정안 2.0% 가정 · 미확정':'고용보험 현행 1.8% · 개정안 적용 시 월 '+sign(data.reformExtraMonthly)+' 추가';
+  $('hero').innerHTML=art+'<h2>'+headline+'</h2><p>2026년 '+won(x[amount])+' → 2027년 '+won(y[amount])+' · 연 '+sign(g.annual)+'</p>'+
+   (owner&&i.employees>1?'<p>'+group+'</p>':'')+
+   '<div class="chips"><span class="badge '+(m.pass2027?'confirmed':'rose')+'"><span aria-hidden="true">'+(m.pass2027?'✓':'!')+'</span> 최저임금 '+verdict+'</span><span class="badge '+(reform?'rose':'pending')+'"><span aria-hidden="true">△</span> '+scenario+'</span></div>';
+  $('printMeta').textContent='월 급여 '+won(i.monthlyWage)+' · 식대 '+won(i.mealAllowance)+' · 주 '+i.weeklyHours+'시간'+(owner?' · 직원 '+num(i.employees)+'명 · 사업장 규모 '+$('bizSize').selectedOptions[0].textContent:'')+' · '+(reform?'고용보험 개정안 2.0%':'고용보험 현행 1.8%')+' · 기준일 '+r.asOf;
+  $('alerts').innerHTML=r.warnings.filter(v=>owner||v.code!=='severanceEstimate').map(v=>
+   `<p class="${v.level}"><b>${v.level==='warn'?'△ 주의':'ⓘ 안내'}</b><span>${v.text}</span></p>`).join('');
+  $('card-minwage').innerHTML='<div class="row"><h2>최저임금 점검 (2027)</h2>'+badge('minWage')+'</div>'+
+   line((owner?'직원 환산 시급':'내 환산 시급')+' <strong class="metric">'+won(d.hourlyRounded)+'</strong>','<span class="badge '+(m.pass2027?'confirmed':'rose')+'"><span aria-hidden="true">'+(m.pass2027?'✓':'!')+'</span> '+verdict+'</span>')+
+   line('월 기준시간 · 주 '+num(i.weeklyHours)+'시간 근무',d.monthlyHours+'시간')+
+   line('월 최저임금 · 2026 → 2027',pair(d.minMonthly2026,d.minMonthly2027))+
+   line('2027년 부족액','월 '+won(m.shortfall2027Monthly)+' · 연 '+won(m.shortfall2027Annual))+
+   line('주휴수당 · 주 '+num(d.holidayHours)+'시간 기준',pair(d.weeklyHolidayPay2026,d.weeklyHolidayPay2027)+' ('+sign(d.weeklyHolidayPayDelta)+')')+
+   '<p class="note">주휴수당은 각 연도 최저시급 기준입니다. 월 기준시간에 주휴시간이 이미 포함됩니다. 판정은 반올림 전 월 급여로 합니다.</p>';
+  const stab=owner?c.stabilization[i.bizSize]:0;
+  const pct=n=>(n*100).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'%';
+  const item=(k,label,rate,tag='')=>[label+'<small>'+rate+'</small>'+tag,won(x[k]),won(y[k]),change(g[k])];
+  $('card-main').innerHTML='<h2>'+(owner?'2027년 사업주 4대보험 부담 (직원 1명, 2026 → 2027)':'2027년 4대보험 본인 부담 (2026 → 2027)')+'</h2>'+
+    table('보수월액(보험료를 매기는 기준 급여) '+won(d.insuranceBase)+' · 항목별 10원 미만 절사',['항목 · 부담률','2026','2027','차액(월)'],[
+      item('pension','국민연금','4.75% → 5.0%'),
+      item('health','건강보험','3.595% 동결'),
+      item('ltc','장기요양','건보료의 13.14% → 13.90%',badge('ltc')),
+      item('employment','고용보험<small>실업급여'+(owner?' + 고용안정':'')+'</small>',pct(.009+stab)+' → '+pct(c.employment[i.employmentOption]/2+stab),reform?badge('employment'):''),
+      ['월 합계',won(x.total),won(y.total),change(g.total),true],
+      ['연 합계',won(x.total*12),won(y.total*12),'연 '+change(g.annual),true]
+    ])+'<p class="note">기준소득월액(국민연금 보험료를 매기는 기준 소득) '+won(d.pensionBase)+
+    (owner?' · 고용안정·직업능력개발사업 '+pct(stab)+' 포함':'')+
+    ' · 국민연금 상·하한은 두 해 모두 2026년 7월~2027년 6월 적용값(41만~659만원)입니다.</p>'+
+    (reform?'':'<p class="note">고용보험 개정안(2.0%)까지 시행되면 2026년보다 월 '+sign(data.reformDeltaMonthly)+', 연 '+sign(data.reformDeltaAnnual)+' 더 늘어납니다.</p>');
+  $('card-extra').innerHTML=owner?
+    '<div class="row"><h2>퇴직금 월 적립·총 인건비</h2><span class="badge">ⓘ 추정</span></div>'+
+    line('퇴직금 월 적립(추정) · 1명',won(y.severanceMonthly))+
+    line('1명 월 인건비 · 2026 → 2027',pair(x.totalCost,y.totalCost))+
+    line('직원 '+num(w.employees)+'명 월 총액',pair(w.totalCost2026,w.totalCost2027))+
+    line('전체 인건비 증가','월 '+sign(w.increaseMonthly)+' · 연 '+sign(w.increaseAnnual))+
+    '<p class="note">산재보험은 사업주 전액 부담이며 업종별 요율(2027년 고시 전)이라 제외했습니다. 실제 퇴직금은 최근 3개월 평균임금·재직일수 기준이므로 추정치입니다.</p>':
+    '<div class="row"><h2>4대보험 공제 후 급여 (세금 제외)</h2><span class="badge"><span aria-hidden="true">ⓘ</span> 소득세 미포함</span></div>'+
+    line('2026 → 2027',pair(x.netPay,y.netPay))+line('월 차액',change(y.netPay-x.netPay))+
+    '<p class="note">소득세·지방소득세는 빼고 계산했습니다.</p>';
+  $('card-extra').innerHTML+='<p class="note">'+(owner?'모든 직원이 같은 급여·근무 조건이라고 가정합니다. ':'직장가입자 기준이며 2026년과 2027년 급여·근무 조건이 같다고 가정합니다. ')+'최저임금 부족액은 자동으로 더하지 않습니다. 연간 금액은 월 금액의 12배입니다.</p>';
+  summary=['2027 최저임금·4대보험 점검 · 기준일 '+r.asOf,
+   (owner?'사장님':'근로자')+' · 월 급여 '+won(i.monthlyWage)+' · 식대 '+won(i.mealAllowance)+' · 주 '+i.weeklyHours+'시간'+(owner&&i.employees>1?' · 직원 '+num(i.employees)+'명':''),
+   headline.replace(/<[^>]+>/g,''),group,'최저임금 '+verdict+(m.pass2027?'':' · 월 부족액 '+won(m.shortfall2027Monthly)),
+   (owner?'사업주 보험료':'본인 보험료')+' 2026년 '+won(x.total)+' → 2027년 '+won(y.total)+' (월 '+sign(g.total)+', 연 '+sign(g.annual)+')',
+   owner?'1명 월 인건비 '+pair(x.totalCost,y.totalCost)+' · 산재 제외':'공제 후 '+pair(x.netPay,y.netPay)+' · 소득세 제외',
+   scenario,'장기요양 의결·공포 전'].filter(Boolean).join('\n');
+}
+
+function switchTab(isOwner){
+  owner=isOwner;
+  for(const id of ['tab-worker','tab-owner']){
+    const active=(id==='tab-owner')===owner;
+    $(id).setAttribute('aria-selected',String(active));
+    $(id).tabIndex=active?0:-1;
+    if(active) $('panel').setAttribute('aria-labelledby',id);
+  }
+  $('bizSizeField').hidden=$('employeesField').hidden=!owner;
+  render();
+}
+for(const id of ['tab-worker','tab-owner']){
+  $(id).onclick=()=>switchTab(id==='tab-owner');
+  $(id).onkeydown=e=>{
+    if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+      e.preventDefault();
+      switchTab(e.key==='End'?true:e.key==='Home'?false:!owner);
+      $(owner?'tab-owner':'tab-worker').focus();
+    }
+  };
+}
+for(const event of ['input','change']){
+  $('inputs').addEventListener(event,()=>{
+    clearTimeout(timer);
+    timer=setTimeout(render,150);
+  });
+}
+$('inputs').onsubmit=e=>{e.preventDefault();render();};
+for(const id of ['monthlyWage','mealAllowance','weeklyHours','employees']){
+  $(id).onblur=()=>{
+    const r=read();
+    if(r.valid) $(id).value=num(r.inputs[id]);
+    render();
+  };
+}
+for(const [id,wage] of [['min',c.y2027.monthly],['3m',3000000],['4m',4000000]]){
+  $('preset-'+id).onclick=()=>{
+    $('monthlyWage').value=num(wage);
+    $('weeklyHours').value=40;
+    render();
+  };
+}
+$('reset').onclick=()=>{fill(c.defaults);render();};
+$('print').onclick=()=>{render();if(summary) window.print();};
+$('copy').onclick=async()=>{
+  render();
+  if(!summary)return;
+  try{
+    await navigator.clipboard.writeText(summary);
+    $('copyStatus').textContent='결과를 복사했습니다.';
+  }catch{
+    const box=$('manualBox');
+    box.hidden=false;
+    box.value=summary;
+    box.focus();
+    box.select();
+    $('copyStatus').textContent='아래 내용을 선택해 직접 복사하세요.';
+  }
+};
+for(const [id,url] of [['partners',MONETIZATION.coupangPartnersUrl],['kmong',MONETIZATION.kmongUrl]]){
+  if(url){
+    $(id).querySelector('a').href=url;
+    $(id).hidden=$('offers').hidden=false;
+  }
+}
+function dateLabel(){
+  const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+  const d=calc.dday(today);
+  if(d.state==='invalid'){$('asof').textContent='기준일 '+calc.DATA_ASOF+' 확인';return;}
+  $('asof').innerHTML='기준일 '+calc.DATA_ASOF+' 확인 · '+(d.state==='before'?calc.EFFECTIVE+' 시행까지 ':'')+'<b>'+d.label+'</b>';
+}
+dateLabel();
+setInterval(dateLabel,60000);
+document.addEventListener('visibilitychange',dateLabel);
+fill(c.defaults);
+try{
+  const saved=JSON.parse(localStorage.getItem(key));
+  const r=calc.compute(saved?.inputs);
+  if(r.valid){fill(r.inputs);owner=saved.owner===true;}
+}catch{}
+switchTab(owner);
+})();
+</script>
+</body>
+</html>
+
