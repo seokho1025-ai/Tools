@@ -22,6 +22,19 @@
 └─ README.md
 ```
 
+## 배포 구조
+
+- GitHub Pages 주소: <https://seokho1025-ai.github.io/Tools/> — GitHub Pages가 `gh-pages` 브랜치(`/`)를 배포 소스로 사용합니다.
+- `main`이 작업 브랜치이고 `gh-pages`는 배포용 사본입니다. 고친 뒤에는 두 브랜치를 같은 커밋으로 함께 푸시하세요.
+
+```bash
+git push origin main
+git branch -f gh-pages main && git push origin gh-pages
+```
+
+- GitHub 저장소 `Settings → Pages`에서 배포 소스를 `main`(`/`)으로 바꾸면 `main` 하나만 푸시해도 됩니다.
+- 저장소 이름이 `Tools`(대문자 T)라서 주소도 `/Tools/`입니다. GitHub Pages 주소는 대소문자를 구분하므로 소문자 `/tools/`는 404입니다.
+
 ## 새 계산기 추가하기
 
 1. 새 도구 이름으로 하위 폴더를 만들고 `index.html` 한 파일로 완성합니다. 예: `vacation-pay/index.html` → <https://seokho1025-ai.github.io/Tools/vacation-pay/>
