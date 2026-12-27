@@ -1,6 +1,6 @@
 # tools — 무료 계산기 · 점검기
 
-[목록 페이지 열기](https://seokho1025-ai.github.io/tools/)
+[목록 페이지 열기](https://seokho1025-ai.github.io/Tools/)
 
 회원가입 없이 바로 쓰는 무료 계산기와 점검기를 한 폴더에 모아 둔 공용 저장소입니다. GitHub Pages로 바로 서비스되며, 빌드 도구나 서버 코드는 없습니다.
 
@@ -8,7 +8,7 @@
 
 | 경로 | 도구 | 주소 |
 |---|---|---|
-| [`salary-2027/`](./salary-2027/) | 2027 최저임금(10,700원)·4대보험 바뀐 금액 점검기 | <https://seokho1025-ai.github.io/tools/salary-2027/> |
+| [`salary-2027/`](./salary-2027/) | 2027 최저임금(10,700원)·4대보험 바뀐 금액 점검기 | <https://seokho1025-ai.github.io/Tools/salary-2027/> |
 | (별도 저장소) | 쿠팡 로켓그로스 2027 계약·프로모션 종료 손익 점검기 | <https://seokho1025-ai.github.io/rocketgrowth-2027-calc/> |
 
 ## 폴더 구조
@@ -24,11 +24,11 @@
 
 ## 새 계산기 추가하기
 
-1. 새 도구 이름으로 하위 폴더를 만들고 `index.html` 한 파일로 완성합니다. 예: `vacation-pay/index.html` → <https://seokho1025-ai.github.io/tools/vacation-pay/>
+1. 새 도구 이름으로 하위 폴더를 만들고 `index.html` 한 파일로 완성합니다. 예: `vacation-pay/index.html` → <https://seokho1025-ai.github.io/Tools/vacation-pay/>
 2. 루트 `index.html`의 `<ul class="list">` 안에 카드를 하나 더 넣습니다. 같은 사이트 안의 도구는 `href="./vacation-pay/"` 처럼 상대 경로로, 다른 저장소에 있는 도구는 전체 주소로 연결합니다.
 3. `git add` → 커밋 → `git push origin main`. 푸시 후 1~2분 안에 반영됩니다.
 
-저장소를 새로 만들 필요 없이 하위 폴더만 추가하면 됩니다.
+저장소를 새로 만들 필요 없이 하위 폴더만 추가하면 됩니다. GitHub Pages 주소에는 저장소 이름의 대소문자가 그대로 들어가므로(현재 `Tools`) 이름을 바꾸면 위 주소도 함께 고칩니다.
 
 ## 도구를 만들 때 지키는 원칙
 
