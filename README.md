@@ -10,6 +10,7 @@
 |---|---|---|
 | [`salary-2027/`](./salary-2027/) | 2027 최저임금(10,700원)·4대보험 바뀐 금액 점검기 | <https://seokho1025-ai.github.io/Tools/salary-2027/> |
 | [`freelancer-2027/`](./freelancer-2027/) | 2027 프리랜서 원천징수 2.2% 계산기 | <https://seokho1025-ai.github.io/Tools/freelancer-2027/> |
+| [`unemployment-2027/`](./unemployment-2027/) | 2027 실업급여·퇴직금 계산기 | <https://seokho1025-ai.github.io/Tools/unemployment-2027/> |
 | (별도 저장소) | 쿠팡 로켓그로스 2027 계약·프로모션 종료 손익 점검기 | <https://seokho1025-ai.github.io/rocketgrowth-2027-calc/> |
 
 ## 폴더 구조
@@ -20,6 +21,8 @@
 ├─ salary-2027/
 │  └─ index.html         계산기 본체 (HTML·CSS·JS 한 파일)
 ├─ freelancer-2027/
+│  └─ index.html         계산기 본체 (HTML·CSS·JS 한 파일)
+├─ unemployment-2027/
 │  └─ index.html         계산기 본체 (HTML·CSS·JS 한 파일)
 ├─ .nojekyll             GitHub Pages에서 Jekyll 처리를 끄는 빈 파일
 └─ README.md
